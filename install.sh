@@ -56,7 +56,6 @@ main(){
   backupBashrc
 
 
-  stow -v home
 
   if [ -r /etc/os-release ]; then
     . /etc/os-release
@@ -81,6 +80,7 @@ main(){
     fi
   fi
 
+  stow -v home
   echo "Restart or Logout to apply"
 
   if is_codespace; then
