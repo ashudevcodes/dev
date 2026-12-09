@@ -75,7 +75,7 @@ main(){
       echo 'export PATH=$PATH:/usr/games' >> ~/.bashrc
     fi
 
-    if ["$ID" = "arch"]; then
+    if [ "$ID" = "arch" ]; then
       sudo pacman -S eza neovim tmux fzf cowsay starship stow
     fi
   fi
