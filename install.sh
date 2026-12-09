@@ -71,8 +71,6 @@ main(){
       export LANG=en_US.UTF-8
 
       curl -sS https://starship.rs/install.sh | sh -s -- --yes
-      # for Cowsay
-      echo 'export PATH=$PATH:/usr/games' >> ~/.bashrc
     fi
 
     if [ "$ID" = "arch" ]; then
