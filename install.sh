@@ -40,20 +40,6 @@ backupBashrc(){
 }
 
 main(){
-  if [ -r /etc/os-release ]; then
-    . /etc/os-release
-
-    if [ "$ID" = "ubuntu" ]; then
-      sudo apt update
-      sudo apt install -y eza tmux fzf cowsay foot-terminfo kitty-terminfo python3-neovim stow
-
-      curl -sS https://starship.rs/install.sh | sh -s -- --yes
-    fi
-
-    if ["$ID" = "arch"]; then
-      sudo pacman -S eza neovim tmux fzf cowsay starship stow
-    fi
-  fi
 
   current_dir_path="$(pwd)"
 
@@ -72,6 +58,28 @@ main(){
 
   stow -v home
 
+  if [ -r /etc/os-release ]; then
+    . /etc/os-release
+
+    if [ "$ID" = "ubuntu" ]; then
+      sudo apt update
+      sudo apt install -y eza tmux fzf cowsay foot-terminfo kitty-terminfo python3-neovim stow
+
+      sudo apt install -y locales
+      sudo locale-gen en_US.UTF-8
+
+      echo 'export LANG=en_US.UTF-8' >> ~/.profile
+      export LANG=en_US.UTF-8
+
+      curl -sS https://starship.rs/install.sh | sh -s -- --yes
+      # for Cowsay
+      echo 'export PATH=$PATH:/usr/games' >> ~/.bashrc
+    fi
+
+    if ["$ID" = "arch"]; then
+      sudo pacman -S eza neovim tmux fzf cowsay starship stow
+    fi
+  fi
 
   echo "Restart or Logout to apply"
 
@@ -79,8 +87,6 @@ main(){
 	# Because Vim 9.1 not support vim `XDG_CONFIG_HOME` configration (github codespace use ubuntu v24.04 LTS) which not support latest vim package yet
 	cp -r ~/.config/vim ~/.vim
 
-	# for Cowsay
-	echo 'export PATH=$PATH:/usr/games' >> ~/.bashrc
   fi
 
 }
