@@ -67,9 +67,6 @@ main(){
       sudo apt install -y locales
       sudo locale-gen en_US.UTF-8
 
-      echo 'export LANG=en_US.UTF-8' >> ~/.bashrc
-      export LANG=en_US.UTF-8
-
       curl -sS https://starship.rs/install.sh | sh -s -- --yes
     fi
 

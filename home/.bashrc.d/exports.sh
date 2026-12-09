@@ -6,3 +6,4 @@ export MANPAGER='nvim +Man!'
 export HISTCONTROL=ignoredups:erasedups
 export FREETYPE_PROPERTIES="cff:no-stem-darkening=0 autofitter:no-stem-darkening=0"
 export PATH="$HOME/.local/opt/google-cloud-sdk/bin:$PATH"
+export LANG=en_US.UTF-8
