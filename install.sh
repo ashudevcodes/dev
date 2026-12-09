@@ -43,8 +43,8 @@ main(){
 
   current_dir_path="$(pwd)"
 
-  if [ -e "dotfiles" ]; then
-	pushd "$current_dir_path/dotfiles"
+  if [ -e "dev" ]; then
+	pushd "$current_dir_path/dev"
   fi
 
   mapfile -t ashudevcodes_config_folders < <(git -C . ls-tree -d --name-only HEAD:home/.config)
