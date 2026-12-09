@@ -55,7 +55,7 @@ main(){
   backupConfig "${ashudevcodes_config_folders[@]}"
   backupBashrc
 
-
+  stow -v home
 
   if [ -r /etc/os-release ]; then
     . /etc/os-release
@@ -67,7 +67,7 @@ main(){
       sudo apt install -y locales
       sudo locale-gen en_US.UTF-8
 
-      echo 'export LANG=en_US.UTF-8' >> ~/.profile
+      echo 'export LANG=en_US.UTF-8' >> ~/.bashrc
       export LANG=en_US.UTF-8
 
       curl -sS https://starship.rs/install.sh | sh -s -- --yes
@@ -78,7 +78,6 @@ main(){
     fi
   fi
 
-  stow -v home
   echo "Restart or Logout to apply"
 
   if is_codespace; then
