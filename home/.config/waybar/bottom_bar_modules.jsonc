@@ -11,7 +11,7 @@
 	"modules": [
 	  "custom/power",
 	  "custom/quit",
-	  "custom/lock",
+	  "custom/hibernate",
 	  "custom/reboot"
 	]
   },
@@ -50,10 +50,10 @@
     "tooltip-format": "<span>Shutdown :)</span>"
   },
 
-  "custom/lock": {
-    "format": "lock",
-    "on-click": "hyprlock -q",
-    "tooltip-format": "<span>Lock</span>"
+  "custom/hibernate": {
+    "format": "hotel",
+    "on-click": "systemctl hibernate",
+    "tooltip-format": "<span>Hibernate</span>"
   },
 
   "custom/reboot": {
@@ -111,7 +111,7 @@
 	},
 	"format-muted": "volume_off",
 	"reverse-scrolling" : true,
-	"on-click": "pavucontrol",
+	"on-click": "uwsm-app -- pavucontrol",
 	"tooltip-format": " Volume {volume}% "
   },
 
@@ -119,7 +119,7 @@
 	"format": "bluetooth_searching",
 	"format-connected": "{device_alias}",
 	"format-disabled": "",
-	"on-click": "kitty --override='font_size=9' --title=bluetooth_status bluetoothctl",
+	"on-click": "uwsm-app -- foot --title=bluetooth_status bluetoothctl",
 	"on-click-right": "sh -c 'rfkill toggle bluetooth'",
 
 	"tooltip-format-connected": " \t{device_battery_percentage}%  Battery "
@@ -136,7 +136,7 @@
 	"format-icons": ["network_wifi_1_bar","network_wifi_3_bar","network_wifi","signal_wifi_4_bar"],
 	"format-disconnected": "perm_scan_wifi",
 	"format-disabled": "",
-	"on-click": "kitty --override='font_size=8' --title=wifi_status impala",
+	"on-click": "uwsm-app -- foot --title=wifi_status impala",
 	"on-click-right": "sh -c 'rfkill toggle wlan'",
 	"tooltip-format-wifi": " {essid} 󰥛  {signalStrength}% ",
 	"max-length": 50
@@ -146,7 +146,7 @@
 	"expend": true,
 	"show-special": true,
 
-	"format": "{icon} {name}",
+	"format": "{icon}",
 	"format-icons": {
 	  "active" : "ඞ",
 	  "default" : "󱙝",
@@ -171,12 +171,20 @@
     "menu-file": "$HOME/.config/waybar/controle_center.xml",
     "menu-actions": {
         "wifi_toggle": "sh -c 'rfkill toggle wlan'",
-        "wifi_manager": "kitty --override='font_size=8' --title=wifi_status impala",
+        "wifi_manager": "uwsm-app -- foot --title=wifi_status impala",
 
         "bluetooth_toggle": "sh -c 'rfkill toggle bluetooth'",
-        "bluetooth_manager": "kitty --override='font_size=9' --title=bluetooth_status bluetoothctl",
+        "bluetooth_manager": "uwsm-app -- foot --title=bluetooth_status bluetoothctl",
 
         "airplane_toggle": "rfkill toggle all"
     }
+  },
+
+  "tray": {
+    "icon-size": 24,
+    "spacing": 10,
+    "tooltip": false,
+    "show-passive-items": true
+
   }
 }

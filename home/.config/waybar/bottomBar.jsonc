@@ -3,16 +3,16 @@
 	"name": "bottom_bar",
 	"include": ["~/.config/waybar/bottom_bar_modules.jsonc"],
 	"layer": "bottom",
-	"position": "bottom",
+	"position": "left",
 	"height": 60,
 	"exclusive": false,
 	"spacing": 8,
 	"reload_style_on_change": true,
 	"blur": true,
 
-
 	"modules-center": [
-	  "hyprland/workspaces"
+	  "cffi/liquid_battery",
+	  "hyprland/workspaces",
 	]
 
 },
@@ -42,7 +42,7 @@
 	],
 	"modules-left": [
 	  "group/power",
-	  "cffi/liquid_battery"
+	  "tray"
 	]
 }
 ]
