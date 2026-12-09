@@ -65,4 +65,4 @@ tmux = { template = "tmux.conf", target = "~/.cache/wallust/generated/tmux-color
 # Run commands when wallust is invoked. Useful to avoid scripting.
 #wallpaper = """swww img "$(find ~/Media/Pictures/Wallpapers -iregex '.*.\\(jpg\\|jpeg\\|png\\|gif\\)' -type f | shuf -n 1)" """
 mako = "makoctl reload"
-gtk3 = """hyprctl dispatch "hl.dsp.exec_cmd('$HOME/.local/bin/waybar-show.sh')" """
+gtk3 = """hyprctl dispatch 'hl.dsp.exec_cmd("waybar-show.sh")' """
