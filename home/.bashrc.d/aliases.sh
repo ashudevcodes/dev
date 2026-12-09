@@ -34,3 +34,8 @@ alias nconf='nvim ~/.config/nvim'
 
 # Neovim
 alias n='nvim'
+
+# change cat to bat
+if command -v bat &>/dev/null; then
+    alias cat='bat --paging=never'
+fi
