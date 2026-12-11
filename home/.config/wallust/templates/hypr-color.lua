@@ -1,6 +1,25 @@
 -- Central desktop colour palette
 -- Wallust replaces these template variables when generating the file.
 
+local function darken_color(hex, factor)
+    factor = factor or 0.81746
+
+    local r = tonumber(hex:sub(2, 3), 16)
+    local g = tonumber(hex:sub(4, 5), 16)
+    local b = tonumber(hex:sub(6, 7), 16)
+
+    local function darken(value)
+        return math.floor(value * factor + 0.5)
+    end
+
+    return string.format(
+        "#%02X%02X%02X",
+        darken(r),
+        darken(g),
+        darken(b)
+    )
+end
+
 local palette = {
     background = "{{background}}",
     foreground = "{{foreground}}",
@@ -76,7 +95,7 @@ local function rgba(hex, alpha)
 end
 
 Colors.hypr = {
-  active_border   = rgba(palette.color4, "ee"),
+  active_border   = rgba(darken_color(palette.color4), "ee"),
   inactive_border = rgba(palette.foreground, "44"),
   active_glow     = rgba(palette.color4, "33"),
   inactive_glow   = rgba(palette.color4, "10"),
