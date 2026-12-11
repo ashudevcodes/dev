@@ -1,8 +1,7 @@
-ROFI_SEARCH = "rofi -show drun"
+ROFI_SEARCH  = "rofi -show drun -run-command 'uwsm-app -- {cmd}'"
 
 MAIN_MOD      = "SUPER"
-TERMINAL      = "kitty --single-instance"
-FILE_MANAGER  = "pcmanfm"
+FILE_MANAGER = "uwsm-app -- pcmanfm"
 
 WAYBAR_CONFIG = "-c ~/.config/waybar/bottomBar.jsonc -s ~/.config/waybar/bottom_bar.css"
 
@@ -17,14 +16,19 @@ toggle_window_floating = function ()
   local m = hl.get_active_monitor()
   local width, height
 
-  if (m) then
-    width = math.floor(m.width * 0.6)
-    height = math.floor(m.height * 0.6)
-  end
+    if (m) then
+      width = math.floor(m.width * 0.6)
+      height = math.floor(m.height * 0.8)
+    end
 
-  hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
-  hl.dispatch(hl.dsp.window.resize({ x = width, y = height }))
-  hl.dispatch(hl.dsp.window.center())
+    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+    hl.dispatch(hl.dsp.window.center())
+
+    local w = hl.get_active_window()
+
+    if w and w.floating then
+      hl.dispatch(hl.dsp.window.resize({ x = width, y = height }))
+    end
 end
 
 local tp_on = true

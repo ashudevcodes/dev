@@ -1,7 +1,5 @@
 require("utils")
 
-require("env")
-
 require("security.permissions")
 
 require("input_devices.keyboard_shortcuts")
@@ -39,28 +37,17 @@ hl.config({
     swallow_regex = "^(foot|kitty)$",
     swallow_exception_regex = "^(QEMU)$",
     vrr = 1,
-    disable_autoreload = false,
   },
   cursor = {
     hide_on_key_press = true,
     warp_on_change_workspace = 1,
     inactive_timeout = 3,
   },
-  binds = {
-    hide_special_on_workspace_change = true,
-  },
   render = {
-    direct_scanout = 1,
     new_render_scheduling = true,
-    -- use_shader_blur_blend  = true,
   },
 
   layers = {
     allow_new_top_layers_over_existing_fullscreen = true,
   },
 })
-
-
-hl.bind("switch:on:Lid Switch", function() hl.exec_cmd("hyprlock -q") end , { locked = true })
-
-hl.bind("switch:off:Lid Switch", function() hl.exec_cmd("~/.local/bin/btConnect") end , { locked = true })

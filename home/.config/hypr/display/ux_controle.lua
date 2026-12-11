@@ -92,7 +92,24 @@ hl.window_rule({
 })
 
 hl.window_rule({
+  match = { class = "foot", },
+  no_blur = false,
+})
+
+--[[ hl.window_rule({
+  match = { class = "ytm-rs", },
+  border_size = 0,
+  no_glow = true,
+  no_shadow = true,
+}) ]]
+
+hl.window_rule({
   match = { class = "zen", },
+  no_blur = true,
+})
+
+hl.window_rule({
+  match = { class = "brave", },
   no_blur = true,
 })
 
@@ -147,7 +164,7 @@ hl.layer_rule({
     namespace = "rofi"
   },
   --no_anim = true,
-  animation = "popin",
+  animation = "popin 80%",
   blur = true,
   blur_popups = true,
   ignore_alpha = 0.35,
@@ -157,17 +174,18 @@ hl.layer_rule({
   match     = {
     namespace = "awww-daemon"
   },
-  animation = "disable",
   ignore_alpha = 0,
   blur = false,
   blur_popups = false,
+  no_anim = true,
 })
 
 hl.layer_rule({
   match      = {
     namespace = "notifications"
   },
-  animation  = "slidein",
+  animation  = "slide top",
+  ignore_alpha = 0.3,
   above_lock = true
 })
 
@@ -175,7 +193,8 @@ hl.layer_rule({
   match      = {
     namespace = "bottom_bar"
   },
-  animation  = "slidein",
+  animation  = "slide",
+  ignore_alpha = 0.3,
   xray       = true,
   above_lock = 2,
 })

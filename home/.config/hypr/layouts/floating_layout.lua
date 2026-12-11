@@ -41,8 +41,8 @@ local function cascade(area, count)
 
     -- A single window gets more space than a group.
     local size = count == 1 and opts.solo or opts.size
-    local width = area.w * ( size / 1.2 )
-    local height = area.h * size
+    local width = area.w * ( size / 1.3 )
+    local height = area.h * ( size / 1.1)
 
     -- Keep the entire cascade inside the available screen area.
     local room = math.max(0, math.min(

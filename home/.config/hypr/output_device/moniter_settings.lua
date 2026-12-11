@@ -6,18 +6,17 @@ if is_night then
   hl.monitor({
     output = "eDP-1",
     mode = "1600x900@60",
-    scale = 1,
-    position = "1920x0",
   })
 
   hl.config({
-    decoration = {
-      blur = { enabled = false },
+    render = {
+      direct_scanout = 0,
     },
   })
 
   hl.config({
     decoration = {
+      blur = { enabled = false },
       screen_shader = '~/.config/hypr/low-light.frag'
     }
   })
@@ -27,6 +26,11 @@ else
     output = "eDP-1",
     mode = "preferred",
     scale = 1.20,
-    position = "1920x0",
+  })
+
+  hl.config({
+    render = {
+      direct_scanout = 1,
+    },
   })
 end

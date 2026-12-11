@@ -53,8 +53,8 @@ Colors = {
 
     -- Window appearance
     window = {
-        active_border   = palette.color4 .. "66",
-        inactive_border = palette.foreground .. "22",
+        active_border   = palette.color4,
+        inactive_border = palette.foreground .. "62",
 
         -- Neutral shadows
         active_shadow   = "#00000055",

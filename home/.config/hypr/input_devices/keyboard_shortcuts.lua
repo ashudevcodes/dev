@@ -1,10 +1,8 @@
-hl.gesture({ fingers = 4, direction = "down", action = take_Screen_Short })
+hl.bind(MAIN_MOD .. "+ SHIFT + W", hl.dsp.exec_cmd("pkill -x waybar || uwsm-app -s b -- waybar " .. WAYBAR_CONFIG))
 
-hl.bind(MAIN_MOD .. "+ SHIFT + W", hl.dsp.exec_cmd("pkill -x waybar || waybar " .. WAYBAR_CONFIG))
+hl.bind("SHIFT" .. "+ PRINT", hl.dsp.exec_cmd("~/.local/bin/shot-full"))
 
-hl.bind("SHIFT" .. "+ PRINT", function () take_Screen_Short() end)
-
-hl.bind("PRINT", hl.dsp.exec_cmd('grim -g "$(slurp -b "#00000000" -c "#70707099")" - | wl-copy'))
+hl.bind("PRINT", hl.dsp.exec_cmd("~/.local/bin/shot-mac"))
 
 hl.bind(MAIN_MOD .. " + v", toggle_window_floating)
 
@@ -17,12 +15,21 @@ hl.bind(MAIN_MOD .. "+ SHIFT + F", hl.dsp.window.fullscreen_state({
   action = "toggle",
 }))
 
-hl.bind(MAIN_MOD .. " + RETURN", hl.dsp.exec_cmd(TERMINAL))
-hl.bind(MAIN_MOD .. " + SHIFT + RETURN", hl.dsp.exec_cmd("foot"))
+hl.bind(MAIN_MOD .. " + RETURN", function()
+  if (hl.get_config("decoration.blur.enabled") == false) then
+    -- hl.dispatch(hl.dsp.exec_cmd("uwsm-app -- kitty --single-instance"))
+    hl.dispatch(hl.dsp.exec_cmd("uwsm-app -- foot"))
+  else
+    hl.dispatch(hl.dsp.exec_cmd("uwsm-app -- foot"))
+  end
+end)
+
+hl.bind(MAIN_MOD .. " + SHIFT + RETURN", hl.dsp.exec_cmd("uwsm-app -- kitty --single-instance"))
+
 hl.bind(MAIN_MOD .. " + E", hl.dsp.exec_cmd(FILE_MANAGER))
 
 hl.bind("ALT" .. "+ SHIFT + P", hl.dsp.exec_cmd("systemctl poweroff"))
-hl.bind("ALT" .. "+ SHIFT + L", hl.dsp.exec_cmd("hyprlock -q"))
+hl.bind("ALT" .. "+ SHIFT + L", hl.dsp.exec_cmd("uwsm-app -s s -- hyprlock -q"))
 
 hl.bind(MAIN_MOD .. " + h", hl.dsp.focus({ direction = "left" }))
 hl.bind(MAIN_MOD .. " + l", hl.dsp.focus({ direction = "right" }))
@@ -35,21 +42,17 @@ hl.bind(MAIN_MOD .. "+ SHIFT + k", hl.dsp.window.move({ direction = "up" }))
 hl.bind(MAIN_MOD .. "+ SHIFT + j", hl.dsp.window.move({ direction = "down" }))
 
 hl.bind(MAIN_MOD .. "+ Tab", function()
-    hl.dispatch(hl.dsp.window.cycle_next({ floating = true, next = false }))
+    hl.dispatch(hl.dsp.window.cycle_next())
     hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end)
 
 hl.bind(MAIN_MOD .. "+ SHIFT + R", hl.dsp.layout("colresize +conf"))
--- hl.bind(MAIN_MOD .. "+ SHIFT + F", hl.dsp.layout("fit active"))
 
 for i = 1, 10 do
 	local key = i % 10 -- 10 maps to key 0
 	hl.bind(MAIN_MOD .. " + " .. key, hl.dsp.focus({ workspace = i }))
 	hl.bind(MAIN_MOD .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
-
--- Scroll through existing workspaces with main_mod + scroll
-hl.bind(MAIN_MOD .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Move/resize windows with main_mod + LMB/RMB and dragging
 hl.bind(MAIN_MOD .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -82,19 +85,19 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
--- https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-hl.gesture({ fingers = 3, direction = "down", action = "close" })
+hl.gesture({ fingers = 3, direction = "bottom", action = "close" })
 
 hl.bind("F1", disable_touch_pad)
 
+hl.bind(MAIN_MOD .. " + U", hl.dsp.exec_cmd("uuctl rofi -dmenu -p 'Systemd Units'"))
 hl.bind(MAIN_MOD .. "+ Space", hl.dsp.exec_cmd(ROFI_SEARCH))
 
 hl.bind(MAIN_MOD .."+ M", function() hl.plugin.hyprgenie.minimize() end)
 hl.bind(MAIN_MOD .."+ SHIFT + M",  function() hl.plugin.hyprgenie.restore()  end)
 hl.bind(MAIN_MOD .."+ s", hl.dsp.workspace.toggle_special("minimized"))
 
-hl.bind(MAIN_MOD .."+ Escape", hl.dsp.exit())
+hl.bind(MAIN_MOD .. "+ Escape", hl.dsp.exec_cmd("uwsm stop"))
 
 require("layouts.floating_layout")
 
@@ -106,11 +109,6 @@ local function enable_cascade(workspace)
     cascade.enabled[workspace.id] = true
     cascade.fit(workspace.id)
 end
-
--- first workspace i wnat be floating
---[[ if hl.get_active_workspace().id == 1 then
-  enable_cascade(hl.get_active_workspace())
-end ]]
 
 local function disable_cascade(workspace)
     local id = workspace.id
@@ -188,7 +186,12 @@ hl.bind(MAIN_MOD .. "+ SHIFT + G", function()
   hl.monitor({
     output = "eDP-1",
     mode = "1600x900@60",
-    scale = 1,
+  })
+
+  hl.config({
+    render = {
+      direct_scanout = 0,
+    },
   })
 
   hl.config({
@@ -213,3 +216,23 @@ hl.bind(MAIN_MOD .. "+ P", function()
 	hl.dispatch(hl.dsp.window.center())
 	hl.dispatch(hl.dsp.window.pin())
 end)
+
+
+local MAX_ZOOM = 3
+local MIN_ZOOM = 1
+local ZOOM_STEP = 0.5
+
+local function zoom(offset)
+  local current = hl.get_config("cursor.zoom_factor")
+  current = current + offset
+
+  -- Enforce bounds
+  if current < MIN_ZOOM then current = MIN_ZOOM end
+  if current > MAX_ZOOM then current = MAX_ZOOM end
+
+  hl.config({ cursor = { zoom_factor = current } })
+end
+
+-- Bind keys to zoom in/out
+hl.bind("SUPER + equal", function() zoom(ZOOM_STEP) end)
+hl.bind("SUPER + minus", function() zoom(-ZOOM_STEP) end)
