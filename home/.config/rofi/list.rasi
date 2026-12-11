@@ -2,7 +2,7 @@
 
 configuration {
   scroll-method: 0;
-  drun-display-format: "<b>{name}</b>\n<span alpha='55%' weight='Semibold' size='small'><i>{comment}</i></span>";
+  drun-display-format: "<b>{name}</b>\n<span alpha='55%' color='#c0caf580' weight='Semibold' size='small'><i>{comment}</i></span>";
 }
 
 entry {
@@ -34,9 +34,9 @@ button {
 }
 
 button selected {
-  text-color: @text-color;
-  background-color: @surface;
-  border: 0px;
+  text-color: #f2f2f270;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
 }
 
 inputbar {
@@ -44,7 +44,7 @@ inputbar {
 
   padding: 0.5em 0.3em;
   border: 0px;
-  border-color: @outline;
+  border-color: rgba(255, 255, 255, 0.25);
 
   children:  [mode-switcher, entry, icon-current-entry];
   //children:  [mode-switcher, entry, textbox-current-entry];
@@ -60,8 +60,8 @@ icon-current-entry {
   size: 1.4em;
   border: 1px;
   border-radius: 10px;
-  background-color: @surface;
-  border-color: @surface;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255,255,255,0.1);
 }
 
 mainbox {
@@ -76,7 +76,6 @@ window {
   border: 2px;
   border-radius: 1.2em;
   border-color: @border-color;
-  background-color: @tag-background;
   width: 44%;
 }
 
@@ -107,7 +106,7 @@ element-icon {
 
 element-text {
   font: "AdwaitaSans 9";
-  text-color: inherit;
+  text-color: #c0caf0CC;
   vertical-align: 0.5;
   margin: 0px 0px 0px 10px;
 }
@@ -124,31 +123,41 @@ element alternate.normal {
 element selected.normal,
 element selected.active,
 element selected.urgent {
-  text-color: @text-color;
+  text-color: #c0caf5;
   border: 2px;
   border-radius: 0.6em;
-  background-color: @selected;
-  border-color: @outline;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(81, 81, 81, 0.4);
 }
 
-element normal.active,
-element alternate.active {
-  background-color: @active-bg;
+element active.normal,
+element active.alternate {
+  background-color: @text-dim;
   border-color:     transparent;
-  text-color: @text-color;
+  text-color: #c0caf5;
 }
 
-element normal.urgent,
-element alternate.urgent {
-  background-color: @error-bg;
+element urgent.normal,
+element urgent.alternate {
+  background-color: #e0685f1a;
   border-color:     transparent;
-  text-color: @text-color;
+  text-color: #c0caf5;
 }
+
+element alternate.normal {
+  background-color: transparent;
+}
+
+element normal.normal {
+  text-color: #c0caf5cc;
+}
+
+
 
 error-message {
-  background-color: @error-bg;
+  background-color: #e0685f1a;
   border:           1px;
-  border-color:     @error-border;
+  border-color:     #e0685f80;
   border-radius:    10px;
   padding:          10px;
   text-color:       @text-dim;
@@ -156,7 +165,7 @@ error-message {
 
 message {
   border: 1px;
-  border-color: @outline;
+  border-color: rgba(81, 81, 81, 0.4);
   background-color: @background;
   border-radius:    10px;
   padding:          10px;
