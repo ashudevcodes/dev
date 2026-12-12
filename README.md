@@ -26,11 +26,11 @@ This is my personal Linux configuration, Hyprland was the core window manager an
 curl https://raw.githubusercontent.com/ashudevcodes/dev/refs/heads/main/install.sh | bash
 
 ```
-#or
+# or
 ```sh
-git clone --depth 1 https://github.com/ashudevcodes/dev.git \
-        cd dev \
-        ./install.sh --offline
+git clone --depth 1 https://github.com/ashudevcodes/dev.git;
+cd dev;
+./install.sh
 ```
 ### The Backstory
 I use an HP Pavilion Gaming Laptop Shadow Black Chrome Purple Edition (that's why I call it Dragon), but I hate two things:
